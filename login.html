@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru" class="tv-ui">
+<head><script src="page-path.js"></script>
+<script src="https://t.lftv.ws/assets/tv-boot.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/web-polyfills.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/browser-compat.js?v=tvbackground20261121"></script>
+<style>html[data-lift-auth-blocked="1"] body{visibility:hidden!important}</style>
+<script src="exit-bridge.js"></script>
+<script src="https://t.lftv.ws/assets/auth-gate.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/tv-screen-density.js?v=kbdsize1"></script>
+<script src="api-config.js"></script>
+<script src="https://t.lftv.ws/assets/web-compat.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/coordinate-remote.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/remote-input.js?v=tvbackground20261121"></script>
+<script src="web-player-host.js"></script>
+<link rel="stylesheet" href="https://t.lftv.ws/assets/web-legacy.scaled.css?v=tvbackground20261121">
+<link rel="stylesheet" href="https://t.lftv.ws/assets/web-updates.scaled.css?v=tvbackground20261121">
+<script src="https://t.lftv.ws/assets/web-updates.js?v=tvbackground20261121"></script>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+    <meta name="theme-color" content="#44515b"/>
+
+    <script>(function () {
+  document.documentElement.classList.add('tv-ui');
+})();</script>
+
+    <title>Вход — Lift</title>
+    <link rel="stylesheet" href="https://t.lftv.ws/assets/app.scaled.css?v=tvbackground20261121"/>
+
+<!--    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FYLYWBQLM"></script>-->
+    <script>window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+gtag('js', new Date());
+gtag('config', 'G-4FYLYWBQLM');</script>
+<link rel="stylesheet" href="https://t.lftv.ws/assets/tv-native.scaled.css?v=tvbackground20261121">
+<style>
+body.login-page{margin:0;background:#061426;color:#e8efff}
+.login-page .bottomnav,.login-page .tv-sidebar{display:none!important}
+.login-page #authModal[hidden]{display:none!important}
+.login-page #authModal{background:#061426;z-index:1000}
+.login-page #authModal[data-auth-step="email"] [data-auth-back]{visibility:hidden;pointer-events:none}
+#loginCheck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#061426;z-index:1100;padding:24px}
+#loginCheck[hidden]{display:none!important}
+.login-check-card{width:560px;max-width:90vw;padding:32px;background:#0d2037;border:1px solid #31445e;border-radius:20px}
+.login-check-card h1{font-size:30px;margin:0 0 20px}.login-check-card p{color:#b9c8df;line-height:1.5}
+.login-check-card button{width:100%;margin-top:16px;padding:16px;border-radius:12px;font-size:20px}
+</style></head><body class="tv-ui login-page">
+<section id="loginCheck" role="status"><div class="login-check-card"><h1>Lift</h1><p id="loginCheckText">Войдите в аккаунт, чтобы продолжить.</p><button id="loginRetry" class="primary" hidden>Повторить</button><button id="loginAnother" class="secondary" hidden>Войти в другой аккаунт</button></div></section>
+<div class="app-overlay auth-overlay" id="authModal" hidden aria-hidden="true">
+        <div class="auth-screen auth-sheet" role="dialog" aria-modal="true" aria-label="Аккаунт Lift">
+            <button class="auth-back-btn" data-auth-back type="button" aria-label="Назад">
+                ←
+            </button>
+
+            <div class="auth-content auth-screen-content">
+                <div class="auth-segment" hidden>
+                    <button class="auth-tab active" id="authModeLoginBtn" type="button" data-auth-mode="login">
+                        Вход
+                    </button>
+
+                    <button class="auth-tab" id="authModeRegisterBtn" type="button" data-auth-mode="register">
+                        Регистрация
+                    </button>
+                </div>
+
+                <h1 class="auth-screen-title" id="authModalTitle">
+                    Вход в профиль или регистрация
+                </h1>
+
+                <p class="auth-screen-subtitle" id="authSubtitle">
+                    Введите свой e-mail, мы подскажем, существует ли ваш профиль Lift или нужно будет пройти регистрацию.
+                </p>
+
+                <div class="auth-form">
+                    <label class="auth-field auth-email-field" id="authEmailWrap">
+                        <span class="auth-label">Email</span>
+
+                        <div class="auth-input-row">
+                            <input
+                                    id="authEmail"
+                                    class="auth-input"
+                                    data-tv-edit-input="1"
+                                    type="email"
+                                    inputmode="email"
+                                    autocomplete="email"
+                                    readonly
+                                    placeholder=""
+                            >
+
+                            <button
+                                    class="iconbtn search-clear-btn"
+                                    data-auth-clear="authEmail"
+                                    type="button"
+                                    hidden
+                                    aria-label="Очистить email"
+                                    title="Очистить">
+                            </button>
+                        </div>
+                    </label>
+
+                    <div class="auth-domain-row" id="authEmailDomains">
+                        <button class="auth-domain-chip" data-auth-domain="@gmail.com" type="button">@gmail.com</button>
+                        <button class="auth-domain-chip" data-auth-domain="@mail.ru" type="button">@mail.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@yandex.ru" type="button">@yandex.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@bk.ru" type="button">@bk.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@list.ru" type="button">@list.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@inbox.ru" type="button">@inbox.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@rambler.ru" type="button">@rambler.ru</button>
+                    </div>
+
+                    <label class="auth-field auth-password-field" id="authPasswordWrap" hidden>
+                        <span class="auth-label">Пароль</span>
+
+                        <div class="auth-password-row auth-password-row-with-clear">
+                            <input
+                                    id="authPassword"
+                                    class="auth-input auth-password-input"
+                                    data-tv-edit-input="1"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    readonly
+                                    placeholder="Введите пароль"
+                            >
+
+                            <button
+                                    class="iconbtn search-clear-btn"
+                                    data-auth-clear="authPassword"
+                                    type="button"
+                                    hidden
+                                    aria-label="Очистить пароль"
+                                    title="Очистить">
+                            </button>
+
+                            <button class="auth-eye-btn" id="authPasswordToggle" type="button" aria-label="Показать пароль" data-password-toggle="authPassword">
+                                <svg viewBox="0 0 24 24" class="auth-eye-icon" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </label>
+
+                    <label class="auth-field auth-password-field" id="authPasswordRepeatWrap" hidden>
+                        <span class="auth-label">Повтор пароля</span>
+
+                        <div class="auth-password-row auth-password-row-with-clear">
+                            <input
+                                    id="authPasswordRepeat"
+                                    class="auth-input auth-password-input"
+                                    data-tv-edit-input="1"
+                                    type="password"
+                                    autocomplete="new-password"
+                                    readonly
+                                    placeholder="Повторите пароль"
+                            >
+
+                            <button
+                                    class="iconbtn search-clear-btn"
+                                    data-auth-clear="authPasswordRepeat"
+                                    type="button"
+                                    hidden
+                                    aria-label="Очистить повтор пароля"
+                                    title="Очистить">
+                            </button>
+
+                            <button class="auth-eye-btn" id="authPasswordRepeatToggle" type="button" aria-label="Показать пароль" data-password-toggle="authPasswordRepeat">
+                                <svg viewBox="0 0 24 24" class="auth-eye-icon" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </label>
+
+                    <div class="auth-hint" hidden>
+                        Нажмите OK на поле, чтобы открыть ввод.
+                    </div>
+
+                    <div id="authStatus" class="auth-status"></div>
+                </div>
+
+                <div class="auth-verify" id="authVerifyStep" hidden>
+                    <div class="auth-verify-card">
+                        <div class="auth-verify-title">Подтвердите почту</div>
+
+                        <div class="auth-verify-text">
+                            Мы отправили код на <span id="authVerifyEmail">email</span>.
+                            Введите код из письма, чтобы завершить регистрацию.
+                        </div>
+
+                        <label class="auth-field">
+                            <span class="auth-label">Код подтверждения</span>
+
+                            <div class="auth-input-row">
+                                <input
+                                        id="authVerifyCode"
+                                        class="auth-input auth-code-input"
+                                        data-tv-edit-input="1"
+                                        type="text"
+                                        inputmode="numeric"
+                                        autocomplete="one-time-code"
+                                        readonly
+                                        placeholder="000000"
+                                        maxlength="8"
+                                >
+
+                                <button
+                                        class="iconbtn search-clear-btn"
+                                        data-auth-clear="authVerifyCode"
+                                        type="button"
+                                        hidden
+                                        aria-label="Очистить код"
+                                        title="Очистить">
+                                </button>
+                            </div>
+                        </label>
+
+                        <div class="auth-verify-actions">
+                            <button class="auth-link-btn" id="authResendBtn" type="button">
+                                Отправить код ещё раз
+                            </button>
+
+                            <button class="auth-link-btn" id="authBackToFormBtn" type="button">
+                                Изменить email
+                            </button>
+                        </div>
+                        <div id="authVerifyStatus" class="auth-status auth-verify-status"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-actions">
+                <button class="secondary auth-action auth-action-secondary" data-auth-close type="button" hidden>
+                    Отмена
+                </button>
+
+                <button class="primary auth-action auth-action-primary" id="authSubmitBtn" type="button">
+                    Продолжить
+                </button>
+            </div>
+        </div>
+    </div>
+<script src="https://t.lftv.ws/assets/api.js?v=batchcard1"></script>
+<script src="https://t.lftv.ws/assets/stats.js?v=p2pstats2"></script>
+<script src="https://t.lftv.ws/assets/login-page.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/app.js?v=tvhomereturn1"></script>
+</body></html>

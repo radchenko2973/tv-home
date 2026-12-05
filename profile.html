@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ru" class="tv-ui">
+<head><script src="page-path.js"></script>
+<script src="https://t.lftv.ws/assets/tv-boot.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/web-polyfills.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/browser-compat.js?v=tvbackground20261121"></script>
+<style>html[data-lift-auth-blocked="1"] body{visibility:hidden!important}</style>
+<script src="exit-bridge.js"></script>
+<script src="https://t.lftv.ws/assets/auth-gate.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/tv-screen-density.js?v=kbdsize1"></script>
+<script src="api-config.js"></script>
+<script src="https://t.lftv.ws/assets/web-compat.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/coordinate-remote.js?v=tvbackground20261121"></script>
+<script src="https://t.lftv.ws/assets/remote-input.js?v=tvbackground20261121"></script>
+<script src="web-player-host.js"></script>
+<link rel="stylesheet" href="https://t.lftv.ws/assets/web-legacy.scaled.css?v=tvbackground20261121">
+<link rel="stylesheet" href="https://t.lftv.ws/assets/web-updates.scaled.css?v=tvbackground20261121">
+<script src="https://t.lftv.ws/assets/web-updates.js?v=tvbackground20261121"></script>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+    <meta name="theme-color" content="#44515b"/>
+
+    <script>(function () {
+  document.documentElement.classList.add('tv-ui');
+})();</script>
+
+    <title>Профиль</title>
+    <link rel="stylesheet" href="https://t.lftv.ws/assets/app.scaled.css?v=tvbackground20261121"/>
+
+<!--    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FYLYWBQLM"></script>-->
+    <script>window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+gtag('js', new Date());
+gtag('config', 'G-4FYLYWBQLM');</script>
+<link rel="stylesheet" href="https://t.lftv.ws/assets/tv-native.scaled.css?v=msxrailgap1">
+    <link rel="stylesheet" href="https://t.lftv.ws/assets/device-support.css?v=1">
+</head>
+<body class="tv-ui tv-page-profile-html">
+<div class="app">
+    <div class="container">
+
+        <main class="profile-wrap">
+            <div class="menu" role="menu" aria-label="Меню профиля">
+
+                <button class="menuitem" id="authAccountBtn" type="button" role="menuitem">
+                    <div class="left">
+                        <div class="miniico">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="12" cy="7" r="4" stroke="#FFFFFF" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div>Аккаунт</div>
+                            <div id="authAccountValue" style="font-size:12px;color:rgba(255,255,255,.6);margin-top:2px;">
+                                Вход или регистрация
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chev">›</div>
+                </button>
+
+                <button class="menuitem" id="deviceSupportBtn" type="button" aria-haspopup="dialog" role="menuitem">
+                    <span class="left">
+                        <span class="miniico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-2-14 5 3.5-5 3.5z"/></svg></span>
+                        <span>Кодеки и технологии</span>
+                    </span>
+                    <span class="chev" aria-hidden="true">›</span>
+                </button>
+
+                <a href="https://liftapp.ink/" target="_blank" rel="noopener noreferrer" class="menuitem" role="menuitem" id="officialSiteLink">
+                    <div class="left">
+                        <div class="miniico">
+                            <svg viewBox="0 0 122.88 122.88" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M109.47 89.5c.18 0 .36.02.53.05 1.15-2 2.19-4.1 3.14-6.29.02-.04.04-.09.06-.13 1.42-3.35 2.49-6.82 3.21-10.42.56-2.79.9-5.66 1.04-8.59h-16.89c-.31 8.57-2.87 17.03-7.64 25.37l16.55.01zm-2.95 5.39H89.51c-5.16 7.48-12.12 14.87-20.84 22.17 1.37-.17 2.72-.39 4.06-.66 3.65-.73 7.16-1.82 10.55-3.26 3.44-1.48 6.65-3.21 9.61-5.2 2.97-1.99 5.72-4.26 8.25-6.8l.01-.01c2.95-3.24 4.74-5.32 6.37-7.53l.01.01v-.72zm-52.31 22.17c-8.72-7.3-15.67-14.69-20.84-22.17H16.36c1.63 2.21 3.42 4.29 5.38 6.24l.01.01c2.53 2.54 5.28 4.8 8.25 6.8 2.96 1.99 6.17 3.72 9.61 5.2.04.02.09.04.13.06 3.35 1.42 6.82 2.49 10.42 3.21 1.37.17 2.72.39 4.05.55zm-41.36-27.56h17.12c-4.77-8.34-7.33-16.8-7.64-25.37H5.45c.13 2.93.48 5.8 1.03 8.59.73 3.65 1.82 7.16 3.26 10.55l.01-.01c1.11 1.98 2.11 4.06 3.1 6.24zm-7.41-30.76h17c.63-8.4 3.41-16.86 8.41-25.37H12.85c-1.14 1.98-2.17 4.06-3.11 6.23-.02.04-.04.09-.06.13-.91 3.34-1.98 6.81-2.7 10.41-.56 2.79-.9 5.66-1.03 8.59l-.01.01zm10.92-30.76h17.94c5.11-7.36 11.86-14.77 20.29-22.21-1.5.18-2.97.41-4.43.7-3.65.73-7.16 1.82-10.55 3.26-3.44 1.48-6.65 3.21-9.61 5.2-2.97 1.99-5.72 4.26-8.25 6.79l-.01.01c2.51 2.5 4.3 4.58 5.93 6.79l-.01.46zM68.29 5.78c8.43 7.45 15.18 14.85 20.29 22.21h17.94c-1.63-2.21-3.42-4.29-5.38-6.24l-.01-.01c-2.53-2.54-5.28-4.8-8.25-6.79-2.96-1.99-6.17-3.72-9.61-5.2-.04-.02-.09-.04-.13-.06-3.35-1.42-6.82-2.49-10.42-3.21-1.46-.3-2.94-.53-4.43-.7zm41.74 27.6h-17.99c4.99 8.51 7.78 16.97 8.41 25.37h17c-.13-2.93-.48-5.8-1.04-8.59-.73-3.65-1.82-7.16-3.26-10.55l.01.02c-1.12-1.99-2.15-4.07-3.29-6.05l.16-.2zm-60.92-32.18C53.1.4 57.21 0 61.44 0c4.23 0 8.34.4 12.33 1.2 3.93.79 7.76 1.97 11.47 3.55.05.02.1.04.15.06 3.7 1.59 7.2 3.49 10.47 5.68 3.27 2.19 6.29 4.68 9.07 7.46 2.78 2.78 5.27 5.8 7.46 9.07 2.2 3.28 4.09 6.77 5.68 10.47l-.01.01.01.01c1.61 3.76 2.81 7.63 3.61 11.61.8 3.99 1.2 8.1 1.2 12.33s-.4 8.34-1.2 12.34c-.79 3.93-1.97 7.76-3.55 11.47-.02.05-.04.1-.06.15-1.59 3.71-3.49 7.2-5.68 10.47-2.19 3.27-4.68 6.29-7.46 9.07-2.78 2.79-5.8 5.27-9.07 7.46-3.27 2.2-6.77 4.09-10.47 5.68l.01-.01-.02.01c-3.76 1.61-7.63 2.81-11.61 3.6-3.99.8-8.1 1.2-12.33 1.2s-8.34-.4-12.33-1.2c-3.93-.79-7.76-1.97-11.47-3.55-.05-.02-.1-.04-.15-.06-3.71-1.59-7.2-3.49-10.47-5.68-3.27-2.19-6.29-4.68-9.07-7.46-2.79-2.78-5.27-5.8-7.46-9.07-2.2-3.27-4.09-6.77-5.68-10.47l.01-.01-.01-.01c-1.61-3.76-2.81-7.63-3.6-11.61C.4 69.78 0 65.67 0 61.44s.4-8.34 1.2-12.33c.79-3.93 1.97-7.76 3.55-11.47.02-.05.04-.1.06-.15 1.59-3.71 3.49-7.2 5.68-10.47 2.19-3.27 4.68-6.29 7.46-9.07 2.78-2.79 5.8-5.27 9.07-7.46 3.27-2.2 6.77-4.09 10.47-5.68l.01.01.01-.01c3.76-1.61 7.63-2.81 11.61-3.61l.01-.01zM64.13 9.27v18.72h17.83c-4.69-6.18-10.62-12.42-17.83-18.72zm0 24.11v25.37h30.92c-.7-8.33-3.79-16.79-9.32-25.37H64.13zm0 30.76v25.37h22.51c5.33-8.4 8.19-16.85 8.53-25.37H64.13zm0 30.76V113.84c7.65-6.28 13.9-12.6 18.75-18.95H64.13zm-5.38 18.95V94.89H40c4.84 6.35 11.1 12.67 18.75 18.95zm0-24.34V64.13H27.71c.34 8.52 3.2 16.98 8.53 25.37h22.51zm0-30.76V33.38H37.14c-5.53 8.58-8.62 17.04-9.32 25.37h30.93zm0-30.76V9.27c-7.21 6.31-13.14 12.55-17.83 18.73h17.83z" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <div>liftapp.ink - наш сайт</div>
+                    </div>
+                    <div class="chev">›</div>
+                </a>
+
+                <a href="https://t.me/Lift_app" target="_blank" rel="noopener noreferrer" class="menuitem" role="menuitem">
+                    <div class="left">
+                        <div class="miniico">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 12C22 17.523 17.523 22 12 22S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10ZM12.36 9.38c-.97.41-2.91 1.24-5.83 2.51-.47.19-.72.37-.74.55-.04.3.34.42.86.58.07.02.14.04.22.07.51.17 1.2.36 1.56.37.32.01.68-.12 1.08-.4 2.72-1.84 4.13-2.77 4.22-2.79.06-.01.15-.03.2.02.06.05.05.15.04.18-.04.16-1.53 1.55-2.31 2.27-.24.23-.41.39-.45.42-.08.08-.16.16-.24.23-.47.46-.82.8.03 1.36.41.27.73.5 1.06.72.36.24.71.48 1.17.78.12.08.23.16.34.24.41.3.78.56 1.24.52.27-.02.55-.27.69-1.02.33-1.77.98-5.61 1.13-7.19.01-.14 0-.32-.02-.4-.01-.08-.04-.19-.14-.27-.12-.1-.3-.12-.38-.12-.38.01-.96.21-3.74 1.36Z"
+                                      stroke="#FFFFFF"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>@Lift_app - наш Telegram-канал</div>
+                    </div>
+                    <div class="chev">›</div>
+                </a>
+                <button
+                        class="menuitem"
+                        id="contactUsBtn"
+                        type="button"
+                        role="menuitem"
+                >
+                    <div class="left">
+                        <div class="miniico">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 11h.01M12 11h.01M16 11h.01M21 20l-3.32-1.66c-.26-.13-.38-.19-.51-.23a2.5 2.5 0 0 0-.36-.08c-.14-.02-.28-.02-.56-.02H6.2c-1.12 0-1.68 0-2.11-.22a2 2 0 0 1-.87-.87C3 16.48 3 15.92 3 14.8V7.2c0-1.12 0-1.68.22-2.11a2 2 0 0 1 .87-.87C4.52 4 5.08 4 6.2 4h11.6c1.12 0 1.68 0 2.11.22a2 2 0 0 1 .87.87C21 5.52 21 6.08 21 7.2V20Z"
+                                      stroke="#FFFFFF"
+                                      stroke-width="2"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>Сообщить о проблеме</div>
+                    </div>
+                    <div class="chev">›</div>
+                </button>
+            </div>
+
+            <div class="profile-version" id="appVersion"></div>
+        </main>
+    </div>
+
+    <div class="app-overlay report-details-overlay" id="reportProblemModal" hidden aria-hidden="true">
+        <div class="app-overlay__body report-details-body" role="dialog" aria-modal="true" aria-label="Сообщить о проблеме">
+            <div class="app-overlay__head report-details-head">
+                <div>
+                    <div class="app-overlay__title report-details-title">Сообщить о проблеме</div>
+                    <div class="app-overlay__subtitle report-details-subtitle">Опишите, что пошло не так</div>
+                </div>
+
+                <button class="app-overlay__close report-details-close" data-report-close type="button" aria-label="Закрыть">
+                    ✕
+                </button>
+            </div>
+
+            <div class="app-overlay__content report-details-content">
+                <div class="facetBlock compactFacet">
+                    <div class="miniTitle" style="margin-bottom:8px;">Email</div>
+                    <input
+                            id="reportProblemEmail"
+                            data-tv-edit-input="1"
+                            type="email"
+                            inputmode="email"
+                            placeholder="you@example.com - необязательно"
+                            autocomplete="email"
+                            readonly
+                            style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;outline:none;"
+                    />
+                </div>
+
+                <div class="facetBlock compactFacet">
+                    <div class="miniTitle" style="margin-bottom:8px;">Описание проблемы</div>
+                    <textarea
+                            id="reportProblemText"
+                            data-tv-edit-input="1"
+                            rows="6"
+                            placeholder="Опишите проблему"
+                            readonly
+                            style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;outline:none;resize:vertical;"
+                    ></textarea>
+                </div>
+
+                <div id="reportProblemStatus" style="font-size:14px;color:var(--muted);min-height:20px;"></div>
+            </div>
+
+            <div class="app-overlay__actions report-details-actions">
+                <button class="secondary" data-report-close type="button">Отмена</button>
+                <button class="primary" id="reportProblemSendBtn" type="button">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="picker-modal" id="logoutConfirmModal" hidden aria-hidden="true">
+        <div class="picker-modal-backdrop" data-logout-backdrop aria-hidden="true"></div>
+
+        <div class="picker-sheet" role="dialog" aria-modal="true" aria-label="Выход из аккаунта">
+            <div class="picker-sheet-head">
+                <div class="sectionTitle">Выйти из аккаунта?</div>
+                <button class="iconbtn" data-logout-cancel aria-label="Закрыть" type="button">✕</button>
+            </div>
+
+            <div class="picker-sheet-body">
+                <div style="font-size:15px;line-height:1.45;color:#fff;">
+                    Сессия будет завершена на этом устройстве.
+                </div>
+
+                <div id="logoutConfirmEmail" style="font-size:13px;color:var(--muted);margin-top:10px;"></div>
+            </div>
+
+            <div class="picker-sheet-actions">
+                <button class="secondary" data-logout-cancel type="button">Отмена</button>
+                <button class="primary" id="logoutConfirmSubmitBtn" type="button">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-overlay auth-overlay" id="authModal" hidden aria-hidden="true">
+        <div class="auth-screen auth-sheet" role="dialog" aria-modal="true" aria-label="Аккаунт Lift">
+            <button class="auth-back-btn" data-auth-back type="button" aria-label="Назад">
+                ←
+            </button>
+
+            <div class="auth-content auth-screen-content">
+                <div class="auth-segment" hidden>
+                    <button class="auth-tab active" id="authModeLoginBtn" type="button" data-auth-mode="login">
+                        Вход
+                    </button>
+
+                    <button class="auth-tab" id="authModeRegisterBtn" type="button" data-auth-mode="register">
+                        Регистрация
+                    </button>
+                </div>
+
+                <h1 class="auth-screen-title" id="authModalTitle">
+                    Вход в профиль или регистрация
+                </h1>
+
+                <p class="auth-screen-subtitle" id="authSubtitle">
+                    Введите свой e-mail, мы подскажем, существует ли ваш профиль Lift или нужно будет пройти регистрацию.
+                </p>
+
+                <div class="auth-form">
+                    <label class="auth-field auth-email-field" id="authEmailWrap">
+                        <span class="auth-label">Email</span>
+
+                        <div class="auth-input-row">
+                            <input
+                                    id="authEmail"
+                                    class="auth-input"
+                                    data-tv-edit-input="1"
+                                    type="email"
+                                    inputmode="email"
+                                    autocomplete="email"
+                                    readonly
+                                    placeholder=""
+                            >
+
+                            <button
+                                    class="iconbtn search-clear-btn"
+                                    data-auth-clear="authEmail"
+                                    type="button"
+                                    hidden
+                                    aria-label="Очистить email"
+                                    title="Очистить">
+                            </button>
+                        </div>
+                    </label>
+
+                    <div class="auth-domain-row" id="authEmailDomains">
+                        <button class="auth-domain-chip" data-auth-domain="@gmail.com" type="button">@gmail.com</button>
+                        <button class="auth-domain-chip" data-auth-domain="@mail.ru" type="button">@mail.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@yandex.ru" type="button">@yandex.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@bk.ru" type="button">@bk.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@list.ru" type="button">@list.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@inbox.ru" type="button">@inbox.ru</button>
+                        <button class="auth-domain-chip" data-auth-domain="@rambler.ru" type="button">@rambler.ru</button>
+                    </div>
+
+                    <label class="auth-field auth-password-field" id="authPasswordWrap" hidden>
+                        <span class="auth-label">Пароль</span>
+
+                        <div class="auth-password-row auth-password-row-with-clear">
+                            <input
+                                    id="authPassword"
+                                    class="auth-input auth-password-input"
+                                    data-tv-edit-input="1"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    readonly
+                                    placeholder="Введите пароль"
+                            >
+
+                            <button
+                                    class="iconbtn search-clear-btn"
+                                    data-auth-clear="authPassword"
+                                    type="button"
+                                    hidden
+                                    aria-label="Очистить пароль"
+                                    title="Очистить">
+                            </button>
+
+                            <button class="auth-eye-btn" id="authPasswordToggle" type="button" aria-label="Показать пароль" data-password-toggle="authPassword">
+                                <svg viewBox="0 0 24 24" class="auth-eye-icon" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </label>
+
+                    <label class="auth-field auth-password-field" id="authPasswordRepeatWrap" hidden>
+                        <span class="auth-label">Повтор пароля</span>
+
+                        <div class="auth-password-row auth-password-row-with-clear">
+                            <input
+                                    id="authPasswordRepeat"
+                                    class="auth-input auth-password-input"
+                                    data-tv-edit-input="1"
+                                    type="password"
+                                    autocomplete="new-password"
+                                    readonly
+                                    placeholder="Повторите пароль"
+                            >
+
+                            <button
+                                    class="iconbtn search-clear-btn"
+                                    data-auth-clear="authPasswordRepeat"
+                                    type="button"
+                                    hidden
+                                    aria-label="Очистить повтор пароля"
+                                    title="Очистить">
+                            </button>
+
+                            <button class="auth-eye-btn" id="authPasswordRepeatToggle" type="button" aria-label="Показать пароль" data-password-toggle="authPasswordRepeat">
+                                <svg viewBox="0 0 24 24" class="auth-eye-icon" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </label>
+
+                    <div class="auth-hint" hidden>
+                        Нажмите OK на поле, чтобы открыть ввод.
+                    </div>
+
+                    <div id="authStatus" class="auth-status"></div>
+                </div>
+
+                <div class="auth-verify" id="authVerifyStep" hidden>
+                    <div class="auth-verify-card">
+                        <div class="auth-verify-title">Подтвердите почту</div>
+
+                        <div class="auth-verify-text">
+                            Мы отправили код на <span id="authVerifyEmail">email</span>.
+                            Введите код из письма, чтобы завершить регистрацию.
+                        </div>
+
+                        <label class="auth-field">
+                            <span class="auth-label">Код подтверждения</span>
+
+                            <div class="auth-input-row">
+                                <input
+                                        id="authVerifyCode"
+                                        class="auth-input auth-code-input"
+                                        data-tv-edit-input="1"
+                                        type="text"
+                                        inputmode="numeric"
+                                        autocomplete="one-time-code"
+                                        readonly
+                                        placeholder="000000"
+                                        maxlength="8"
+                                >
+
+                                <button
+                                        class="iconbtn search-clear-btn"
+                                        data-auth-clear="authVerifyCode"
+                                        type="button"
+                                        hidden
+                                        aria-label="Очистить код"
+                                        title="Очистить">
+                                </button>
+                            </div>
+                        </label>
+
+                        <div class="auth-verify-actions">
+                            <button class="auth-link-btn" id="authResendBtn" type="button">
+                                Отправить код ещё раз
+                            </button>
+
+                            <button class="auth-link-btn" id="authBackToFormBtn" type="button">
+                                Изменить email
+                            </button>
+                        </div>
+                        <div id="authVerifyStatus" class="auth-status auth-verify-status"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-actions">
+                <button class="secondary auth-action auth-action-secondary" data-auth-close type="button" hidden>
+                    Отмена
+                </button>
+
+                <button class="primary auth-action auth-action-primary" id="authSubmitBtn" type="button">
+                    Продолжить
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <nav class="bottomnav" role="navigation">
+        <div class="container bottomnav-icons">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61.6 42.41" width="60">
+                    <path fill="#fff" d="M28.69 33.4h-9.55c-2.28 0-4.13-1.85-4.13-4.13V11.83c0-1.31-1.06-2.37-2.37-2.37H6.66c-1.31 0-2.37 1.06-2.37 2.37v21.94c0 3.03 2.37 5.5 5.36 5.66v.02h19.05c.62 0 1.12-.5 1.12-1.12v-3.81c0-.62-.5-1.12-1.12-1.12h-.01Z"/>
+                    <path fill="#fff" d="m22.21 15.78 9.68-4.49c1.56-.72 1.56-2.93 0-3.66l-9.68-4.49c-1.34-.62-2.87.36-2.87 1.83v8.99c0 1.47 1.53 2.45 2.87 1.83Z"/>
+                    <path fill="#fff" d="M40.2 18.22h-2.25v-.37c0-1.04.84-1.88 1.88-1.88h2.47c.39 0 .71-.32.71-.71v-3.51c0-.39-.32-.71-.71-.71h-4.6c-3.62 0-6.55 2.93-6.55 6.55v.63h-1.79c-.51 0-.93.42-.93.93v2.83c0 .51.42.93.93.93h1.79v15.56c0 .54.44.98.98.98h4.83c.54 0 .98-.44.98-.98V22.9h2.25c.51 0 .93-.42.93-.93v-2.83c0-.51-.42-.93-.93-.93Z"/>
+                    <path fill="#fff" d="M51.41 22.9h4.97c.51 0 .93-.42.93-.93v-2.83c0-.51-.42-.93-.93-.93h-4.97v-3.73c0-.54-.44-.98-.98-.98h-4.69c-.54 0-.98.44-.98.98v3.73h-1.61c-.51 0-.93.42-.93.93v2.83c0 .51.42.93.93.93h1.61v9.69c0 3.68 2.98 6.66 6.66 6.66h1.64c.97 0 1.56.05 1.92 0h1.43c.49 0 .9-.4.9-.9v-4.71c0-.49-.4-.9-.9-.9h-3.1c-1.05 0-1.9-.85-1.9-1.9V22.9Z"/>
+                    <path fill="#fff" d="M20.21 32.32h6.87V18.96c0-.41-.33-.74-.74-.74h-6.83c-.41 0-.74.33-.74.74V32.3c.12.01.24.02.36.02h1.08Z"/>
+                </svg>
+            </div>
+
+            <a class="navitem" href="index.html" aria-label="Главная">
+                <div class="ico">
+                    <svg viewBox="0 0 24 24" class="navsvg" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M2 12.2039C2 9.91549 2 8.77128 2.5192 7.82274C3.0384 6.87421 3.98695 6.28551 5.88403 5.10813L7.88403 3.86687C9.88939 2.62229 10.8921 2 12 2C13.1079 2 14.1106 2.62229 16.116 3.86687L18.116 5.10812C20.0131 6.28551 20.9616 6.87421 21.4808 7.82274C22 8.77128 22 9.91549 22 12.2039V13.725C22 17.6258 22 19.5763 20.8284 20.7881C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.7881C2 19.5763 2 17.6258 2 13.725V12.2039Z"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M15 18H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a class="navitem" href="reco.html" aria-label="Каталог">
+                <div class="ico">
+                    <svg viewBox="0 0 24 24" class="navsvg" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12Z"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M21.5 8H2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M10.5 2.5L7 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M17 2.5L13.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M15 14.5C15 13.8666 14.338 13.4395 13.014 12.5852C11.6719 11.7193 11.0008 11.2863 10.5004 11.6042C10 11.9221 10 12.7814 10 14.5C10 16.2186 10 17.0779 10.5004 17.3958C11.0008 17.7137 11.6719 17.2807 13.014 16.4148C14.338 15.5605 15 15.1334 15 14.5Z"
+                              stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a class="navitem" href="mine.html" aria-label="Избранное">
+                <div class="ico">
+                    <svg viewBox="0 0 24 24" class="navsvg" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M21 16.0909V11.0975C21 6.80891 21 4.6646 19.682 3.3323C18.364 2 16.2426 2 12 2C7.75736 2 5.63604 2 4.31802 3.3323C3 4.6646 3 6.80891 3 11.0975V16.0909C3 19.1875 3 20.7358 3.73411 21.4123C4.08421 21.735 4.52615 21.9377 4.99692 21.9915C5.98402 22.1045 7.13673 21.0849 9.44216 19.0458C10.4612 18.1445 10.9708 17.6938 11.5603 17.5751C11.8506 17.5166 12.1494 17.5166 12.4397 17.5751C13.0292 17.6938 13.5388 18.1445 14.5578 19.0458C16.8633 21.0849 18.016 22.1045 19.0031 21.9915C19.4739 21.9377 19.9158 21.735 20.2659 21.4123C21 20.7358 21 19.1875 21 16.0909Z"
+                              stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M15 6H9"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a class="navitem" href="search.html" aria-label="Поиск">
+                <div class="ico">
+                    <svg viewBox="0 0 24 24" class="navsvg" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <circle cx="11.5" cy="11.5" r="9.5" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M18.5 18.5L22 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a class="navitem active" href="profile.html" aria-label="Профиль">
+                <div class="ico">
+                    <svg viewBox="0 0 24 24" class="navsvg" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <circle cx="12" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z"
+                              stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a class="navitem" href="settings.html" aria-label="Настройки">
+                <div class="ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="navsvg" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Z"
+                              stroke="currentColor"
+                              stroke-width="1.8"/>
+
+                        <path d="M19.4 13.5c.08-.48.1-.98.1-1.5s-.02-1.02-.1-1.5l2.05-1.6-2-3.46-2.42.98a7.72 7.72 0 0 0-2.6-1.5L14.05 2h-4.1l-.38 2.92a7.72 7.72 0 0 0-2.6 1.5l-2.42-.98-2 3.46 2.05 1.6c-.08.48-.1.98-.1 1.5s.02 1.02.1 1.5l-2.05 1.6 2 3.46 2.42-.98a7.72 7.72 0 0 0 2.6 1.5l.38 2.92h4.1l.38-2.92a7.72 7.72 0 0 0 2.6-1.5l2.42.98 2-3.46-2.05-1.6Z"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </nav>
+</div>
+
+<script>(function () {
+  var el = document.getElementById('appVersion');
+  if (!el) return;
+  var versionName = '';
+  var versionCode = '';
+  if (window.AndroidApp && typeof window.AndroidApp.getAppVersionName === 'function') {
+    versionName = window.AndroidApp.getAppVersionName() || '';
+  }
+  if (window.AndroidApp && typeof window.AndroidApp.getAppVersionCode === 'function') {
+    versionCode = String(window.AndroidApp.getAppVersionCode() || '');
+  }
+  if (versionName && versionCode) {
+    el.textContent = 'Version ' + versionName + ' (' + versionCode + ')';
+  } else if (versionName) {
+    el.textContent = 'Version ' + versionName;
+  } else if (versionCode) {
+    el.textContent = 'Version ' + versionCode;
+  } else {
+    el.textContent = '';
+  }
+})();</script>
+
+<script src="https://t.lftv.ws/assets/api.js?v=batchcard1"></script>
+<script src="https://t.lftv.ws/assets/stats.js?v=p2pstats2"></script>
+<script src="https://t.lftv.ws/assets/app.js?v=tvhomereturn1"></script>
+
+<script src="https://t.lftv.ws/assets/device-support.js?v=mseprobe1"></script>
+</body>
+</html>

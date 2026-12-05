@@ -1,0 +1,32 @@
+{
+  "type": "pages",
+  "headline": "Мои приложения",
+  "pages": [
+    {
+      "items": [
+        {
+          "type": "button",
+          "layout": "0,2,4,3",
+          "label": "Lift",
+          "icon": "play-circle-outline",
+          "focus": true,
+          "action": "link:https://radchenko2973.github.io/tv-home/launch.html"
+        },
+        {
+          "type": "button",
+          "layout": "4,2,4,3",
+          "label": "OTT-play FOSS",
+          "icon": "live-tv",
+          "action": "link:http://ottp.eu.org/f/"
+        },
+        {
+          "type": "button",
+          "layout": "8,2,4,3",
+          "label": "WALS",
+          "icon": "apps",
+          "action": "menu:https://wals09.github.io/msx/mooviestile/menu_ms.json"
+        }
+      ]
+    }
+  ]
+}
